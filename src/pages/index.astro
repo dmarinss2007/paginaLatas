@@ -1,0 +1,37 @@
+---
+import Layout from "../layouts/Layout.astro";
+import CanCard from "../components/CanCard.astro";
+---
+
+<Layout title="Radiant Raspberry">
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>La energía más refrescante</h1>
+
+      <p>
+        Bebida energética para deportistas que buscan frescor extremo,
+        rendimiento y sensación de hielo.
+      </p>
+
+      <a href="#sabores" class="hero-button">
+        Descubrir sabores
+      </a>
+    </div>
+  </section>
+
+  <section id="sabores" class="cans-section">
+    <h2>Nuestros sabores</h2>
+
+    <div class="cans-grid">
+
+      <CanCard name="Mentol" image="/images/mentol.png" link="/mentol" color="#3bbcff" />
+      <CanCard name="Limón" image="/images/limon.png" link="/limon" color="#d4ff4d" />
+      <CanCard name="Naranja" image="/images/naranja.png" link="/naranja" color="#ff943b" />
+      <CanCard name="Frutos del Bosque" image="/images/bosque.png" link="/bosque" color="#b76dff" />
+      <CanCard name="Blue Mint & Blueberry" image="/images/special.png" link="/special" color="#222" />
+
+    </div>
+  </section>
+
+</Layout>

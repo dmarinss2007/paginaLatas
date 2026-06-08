@@ -1,0 +1,536 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(to bottom, #b7e9ff, #e9f8ff);
+    color: white;
+    overflow-x: hidden;
+  
+    animation: fadeIn 0.6s ease;
+  }
+  
+  main {
+    min-height: 100vh;
+  }
+  
+  /* =========================
+     FADE IN GLOBAL
+  ========================= */
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* =========================
+     EFECTO HIELO (PARTÍCULAS)
+  ========================= */
+  
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+  
+    width: 100%;
+    height: 100%;
+  
+    pointer-events: none;
+    z-index: 0;
+  
+    background-image: radial-gradient(circle, rgba(255,255,255,0.12) 2px, transparent 3px);
+    background-size: 90px 90px;
+  
+    animation: floatIce 25s linear infinite;
+  }
+  
+  @keyframes floatIce {
+    from {
+      transform: translateY(0px);
+    }
+    to {
+      transform: translateY(-200px);
+    }
+  }
+  
+  /* =========================
+     HEADER
+  ========================= */
+  
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  
+    padding: 20px 50px;
+  
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+  }
+  
+  .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+  
+  nav {
+    display: flex;
+    gap: 30px;
+  }
+  
+  nav a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+  
+  nav a:hover {
+    color: #9ee7ff;
+  }
+  
+  /* =========================
+     HERO (PARALLAX REAL)
+  ========================= */
+  
+  .hero {
+    min-height: 100vh;
+    position: relative;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    text-align: center;
+    padding: 50px;
+  
+    overflow: hidden;
+  }
+  
+  /* CAPA DE FONDO PARALLAX */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+  
+    background: linear-gradient(to bottom, #0099ff, #bfe9ff);
+    transform: scale(1.2);
+  
+    z-index: -2;
+  }
+  
+  /* CAPA DE NIEBLA */
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  
+    background: radial-gradient(circle at center, rgba(255,255,255,0.2), transparent 60%);
+    z-index: -1;
+  }
+  
+  .hero-content {
+    max-width: 800px;
+  }
+  
+  .hero h1 {
+    font-size: 5rem;
+    margin-bottom: 20px;
+  
+    text-shadow:
+      0 0 10px rgba(255,255,255,0.4),
+      0 0 30px rgba(0,200,255,0.4),
+      0 0 60px rgba(0,150,255,0.3);
+  }
+  
+  .hero p {
+    font-size: 1.3rem;
+    line-height: 1.7;
+    margin-bottom: 30px;
+  }
+  
+  .hero-button {
+    display: inline-block;
+    padding: 15px 35px;
+  
+    border-radius: 999px;
+    text-decoration: none;
+  
+    background: #1f8fff;
+    color: white;
+  
+    font-weight: bold;
+    transition: 0.3s;
+  }
+  
+  .hero-button:hover {
+    transform: scale(1.05);
+    background: #56a8ff;
+  }
+  
+  /* =========================
+     LATAS
+  ========================= */
+  
+  .cans-section {
+    padding: 100px 50px;
+  }
+  
+  .cans-section h2 {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 60px;
+  }
+  
+  .cans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+  }
+  
+  .can-card {
+    text-decoration: none;
+    color: rgb(36, 36, 36);
+  
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.1);
+  
+    border-radius: 25px;
+    padding: 25px;
+  
+    text-align: center;
+  
+    transition: 0.4s ease;
+    backdrop-filter: blur(10px);
+  
+    position: relative;
+    z-index: 1;
+  }
+  
+  .can-card img {
+    width: 160px;
+    height: 200px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+  
+    animation: floatCan 3s ease-in-out infinite;
+  }
+  
+  @keyframes floatCan {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+  }
+  
+  .can-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 0 25px rgba(255,255,255,0.3);
+  }
+  
+  /* =========================
+     INFO
+  ========================= */
+  
+  .info-section {
+    padding: 100px 50px;
+    text-align: center;
+  }
+  
+  .info-section h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+  }
+  
+  .info-section p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  
+  /* =========================
+     PÁGINAS SABORES
+  ========================= */
+  
+  .flavor-page {
+    min-height: 100vh;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 60px;
+    padding: 50px;
+  }
+  
+  .flavor-page img {
+    width: 300px;
+    object-fit: contain;
+    transition: 0.3s;
+  }
+  
+  .flavor-page img:hover {
+    transform: scale(1.05) rotate(-2deg);
+  }
+  
+  .flavor-page h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+  }
+  
+  .flavor-page p {
+    max-width: 500px;
+    font-size: 1.3rem;
+    line-height: 1.7;
+  }
+  
+  /* =========================
+     TEMAS
+  ========================= */
+  
+  .blue-theme {
+    background: linear-gradient(to bottom, #0099ff, #bfe9ff);
+  }
+  
+  .lemon-theme {
+    background: linear-gradient(to bottom, #ceff1f, #f7ffb7);
+  }
+  
+  .orange-theme {
+    background: linear-gradient(to bottom, #ff7b00, #ffd3a3);
+  }
+  
+  .purple-theme {
+    background: linear-gradient(to bottom, #8b3dff, #d8b8ff);
+  }
+  
+  .dark-theme {
+    background: linear-gradient(to bottom, #111, #2d2d2d);
+  }
+  
+  /* =========================
+     FOOTER
+  ========================= */
+  
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  
+    gap: 40px;
+  
+    padding: 50px;
+  
+    background: rgba(0,0,0,0.5);
+  }
+  
+  .footer a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin-bottom: 10px;
+  }
+  
+  .footer a:hover {
+    color: #8ddcff;
+  }
+  
+  /* =========================
+     RESPONSIVE
+  ========================= */
+  
+  @media (max-width: 900px) {
+  
+    .hero h1 {
+      font-size: 3rem;
+    }
+  
+    .flavor-page {
+      flex-direction: column;
+      text-align: center;
+    }
+  
+    .header {
+      flex-direction: column;
+      gap: 20px;
+    }
+  }
+
+  /* =========================
+   INTRO ANIMADA
+========================= */
+
+.intro {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  
+    align-items: center;
+    justify-content: center;
+  
+    text-align: center;
+  
+    background: linear-gradient(to bottom, #0a8fff, #bfe9ff);
+    animation: introFade 1.2s ease;
+  }
+  
+  .intro-title {
+    font-size: 4rem;
+    text-shadow: 0 0 20px rgba(255,255,255,0.5);
+  
+    animation: floatTitle 2s ease-in-out infinite;
+  }
+  
+  .intro-sub {
+    margin-top: 10px;
+    font-size: 1.2rem;
+    opacity: 0.8;
+  }
+  
+  .intro-button {
+    margin-top: 40px;
+    padding: 15px 40px;
+  
+    border-radius: 999px;
+    text-decoration: none;
+  
+    background: white;
+    color: #0a8fff;
+  
+    font-weight: bold;
+  
+    transition: 0.3s;
+  }
+  
+  .intro-button:hover {
+    transform: scale(1.1);
+  }
+  
+  @keyframes floatTitle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  @keyframes introFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* =========================
+   PÁGINA PUENTE
+========================= */
+
+.discover {
+    height: 100vh;
+  
+    display: flex;
+    flex-direction: column;
+  
+    align-items: center;
+    justify-content: center;
+  
+    text-align: center;
+  
+    background: linear-gradient(to bottom, #0099ff, #e6f7ff);
+    padding: 50px;
+  }
+  
+  .discover h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+  }
+  
+  .discover p {
+    max-width: 600px;
+    font-size: 1.3rem;
+    margin-bottom: 40px;
+  }
+  
+  .discover-button {
+    padding: 15px 40px;
+    background: white;
+  
+    color: #0099ff;
+    text-decoration: none;
+  
+    border-radius: 999px;
+    font-weight: bold;
+  
+    transition: 0.3s;
+  }
+  
+  .discover-button:hover {
+    transform: scale(1.1);
+  }
+
+  /* =========================
+   ABOUT
+========================= */
+
+.about {
+    min-height: 100vh;
+  
+    padding: 100px 50px;
+    text-align: center;
+  
+    background: linear-gradient(to bottom, #8b3dff, #d8b8ff);
+  }
+  
+  .about h1 {
+    font-size: 3.5rem;
+    margin-bottom: 30px;
+  }
+  
+  .about p {
+    max-width: 700px;
+    margin: 0 auto 20px;
+    font-size: 1.2rem;
+    line-height: 1.6;
+  }
+
+  /* =========================
+   CONTACTO
+========================= */
+
+.contact {
+    min-height: 100vh;
+  
+    display: flex;
+    flex-direction: column;
+  
+    align-items: center;
+    justify-content: center;
+  
+    text-align: center;
+  
+    background: linear-gradient(to bottom, #111, #333);
+  }
+  
+  .contact h1 {
+    font-size: 3.5rem;
+    margin-bottom: 30px;
+  }
+  
+  .contact p {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+  }
